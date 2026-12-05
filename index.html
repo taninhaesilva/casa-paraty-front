@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa Paraty - Gestão de Temporada</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== CABEÇALHO ===== -->
+    <header class="cabecalho">
+        <h1>Casa Paraty</h1>
+        <p>Reservas, despesas e o resultado da casa de temporada</p>
+    </header>
+
+    <!-- Mensagens de sucesso ou erro aparecem aqui -->
+    <div id="aviso" class="aviso escondido"></div>
+
+    <main>
+
+        <!-- ===== RESUMO DO MÊS ===== -->
+        <section class="painel">
+            <div class="painel-topo">
+                <h2>Resultado</h2>
+                <div class="filtro">
+                    <input type="month" id="campoMes">
+                    <button class="botao" onclick="verMes()">Ver mês</button>
+                    <button class="botao botao-claro" onclick="verAno()">Ver ano todo</button>
+                </div>
+            </div>
+
+            <p id="tituloPeriodo" class="titulo-periodo"></p>
+            <p class="dica">O período escolhido aqui também filtra as reservas e as despesas abaixo.</p>
+
+            <div class="numeros">
+                <div class="numero">
+                    <span class="rotulo">Receita</span>
+                    <strong id="valorReceita">R$ 0,00</strong>
+                </div>
+                <div class="numero">
+                    <span class="rotulo">Comissões</span>
+                    <strong id="valorComissoes">R$ 0,00</strong>
+                </div>
+                <div class="numero">
+                    <span class="rotulo">Despesas</span>
+                    <strong id="valorDespesas">R$ 0,00</strong>
+                </div>
+                <div class="numero numero-destaque" id="caixaResultado">
+                    <span class="rotulo" id="rotuloResultado">Resultado</span>
+                    <strong id="valorResultado">R$ 0,00</strong>
+                </div>
+            </div>
+            <p id="qtdReservas" class="qtd-reservas"></p>
+        </section>
+
+        <div class="colunas">
+
+            <!-- ===== RESERVAS ===== -->
+            <section class="bloco">
+                <h2>Reservas</h2>
+
+                <form id="formReserva" class="formulario" onsubmit="salvarReserva(event)">
+                    <!-- Campo escondido: guarda o id quando estamos editando -->
+                    <input type="hidden" id="reservaId">
+
+                    <label>Hóspede
+                        <input type="text" id="hospede" required>
+                    </label>
+                    <label>Plataforma
+                        <select id="plataforma">
+                            <option value="Airbnb">Airbnb</option>
+                            <option value="Booking">Booking</option>
+                            <option value="Direto">Direto</option>
+                        </select>
+                    </label>
+                    <div class="linha">
+                        <label>Entrada
+                            <input type="date" id="checkIn" required>
+                        </label>
+                        <label>Saída
+                            <input type="date" id="checkOut" required>
+                        </label>
+                    </div>
+                    <label>Valor total (R$)
+                        <input type="number" id="valorReserva" min="1" step="0.01" required>
+                    </label>
+                    <div class="linha">
+                        <button type="submit" class="botao" id="botaoReserva">Cadastrar reserva</button>
+                        <button type="button" class="botao botao-claro escondido" id="botaoCancelar"
+                                onclick="cancelarEdicao()">Cancelar edição</button>
+                    </div>
+                </form>
+
+                <!-- Título da lista, ex.: "Entradas · Janeiro de 2026 (4)" -->
+                <h3 id="tituloListaReservas" class="titulo-lista"></h3>
+
+                <!-- Os cards das reservas são montados pelo script.js -->
+                <div id="listaReservas" class="cards"></div>
+            </section>
+
+            <!-- ===== DESPESAS ===== -->
+            <section class="bloco">
+                <h2>Despesas</h2>
+
+                <form id="formDespesa" class="formulario" onsubmit="salvarDespesa(event)">
+                    <!-- Campo escondido: guarda o id quando estamos editando -->
+                    <input type="hidden" id="despesaId">
+
+                    <div class="linha">
+                        <label>Data
+                            <input type="date" id="dataDespesa" required>
+                        </label>
+                        <label>Categoria
+                            <select id="categoria">
+                                <option value="manutencao">Manutenção</option>
+                                <option value="limpeza">Limpeza</option>
+                                <option value="contas">Contas (luz, água, internet)</option>
+                                <option value="impostos">Impostos</option>
+                                <option value="condominio">Condomínio</option>
+                                <option value="outros">Outros</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label>Descrição
+                        <input type="text" id="descricao" required>
+                    </label>
+                    <div class="linha">
+                        <label>Valor (R$)
+                            <input type="number" id="valorDespesa" min="0.01" step="0.01" required>
+                        </label>
+                        <label>Ligada à reserva
+                            <select id="reservaDaDespesa">
+                                <option value="">Nenhuma (despesa geral)</option>
+                            </select>
+                        </label>
+                    </div>
+                    <!-- Some durante a edição: editar mexe só em uma despesa -->
+                    <label id="campoRepetir">Repetir por quantos meses
+                        <input type="number" id="repetirMeses" min="1" max="24" value="1" required>
+                        <span class="dica">Use para despesas fixas (IPTU, condomínio, internet).
+                            1 = só neste mês; 12 = um ano inteiro, sempre no mesmo dia.</span>
+                    </label>
+                    <div class="linha">
+                        <button type="submit" class="botao" id="botaoDespesa">Cadastrar despesa</button>
+                        <button type="button" class="botao botao-claro escondido" id="botaoCancelarDespesa"
+                                onclick="cancelarEdicaoDespesa()">Cancelar edição</button>
+                    </div>
+                </form>
+
+                <!-- Título da lista, ex.: "Lançamentos · Janeiro de 2026 (4)" -->
+                <h3 id="tituloListaDespesas" class="titulo-lista"></h3>
+
+                <!-- A lista de despesas é montada pelo script.js -->
+                <ul id="listaDespesas" class="lista"></ul>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="rodape">
+        MVP Sprint 1 · Pós-graduação em Engenharia de Software · PUC-Rio
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

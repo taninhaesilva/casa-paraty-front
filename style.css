@@ -1,0 +1,400 @@
+/*
+  Estilo da Casa Paraty.
+  As cores lembram o centro histórico de Paraty:
+  paredes brancas, portas e janelas azuis e amarelas.
+*/
+
+/* ---- Cores usadas em todo o site ---- */
+:root {
+    --azul: #1f4e79;
+    --amarelo: #f2b134;
+    --fundo: #f6f3ec;
+    --branco: #ffffff;
+    --texto: #2b2b2b;
+    --cinza: #6b6b6b;
+    --verde: #2e8b57;
+    --vermelho: #c0392b;
+
+    /* cor de cada plataforma */
+    --airbnb: #ff5a5f;
+    --booking: #003580;
+    --direto: #2e8b57;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--fundo);
+    color: var(--texto);
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h2 {
+    margin-top: 0;
+    color: var(--azul);
+}
+
+/* ---- Cabeçalho ---- */
+.cabecalho {
+    background-color: var(--azul);
+    color: var(--branco);
+    text-align: center;
+    padding: 28px 20px;
+    border-bottom: 8px solid var(--amarelo);
+}
+
+.cabecalho h1 {
+    margin: 0;
+    font-size: 34px;
+    letter-spacing: 1px;
+}
+
+.cabecalho p {
+    margin: 6px 0 0;
+    opacity: 0.9;
+}
+
+/* ---- Caixa de aviso (sucesso / erro) ----
+   position: fixed deixa o aviso preso no topo da tela,
+   visível mesmo quando a página está rolada para baixo. */
+.aviso {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 500px;
+    z-index: 10;
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.aviso-sucesso {
+    background-color: #dff3e6;
+    color: var(--verde);
+}
+
+.aviso-erro {
+    background-color: #fbe0dd;
+    color: var(--vermelho);
+}
+
+/* !important faz esta regra ganhar de outras, como a dos campos do formulário */
+.escondido {
+    display: none !important;
+}
+
+/* ---- Painel do resultado ---- */
+.painel {
+    background-color: var(--branco);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.painel-topo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.filtro {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.titulo-periodo {
+    color: var(--cinza);
+    margin: 4px 0 14px;
+}
+
+.numeros {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.numero {
+    background-color: var(--fundo);
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.numero .rotulo {
+    display: block;
+    color: var(--cinza);
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.numero strong {
+    font-size: 22px;
+}
+
+/* O resultado fica verde (lucro) ou vermelho (prejuízo) */
+.numero-destaque {
+    color: var(--branco);
+}
+
+.numero-destaque .rotulo {
+    color: var(--branco);
+}
+
+.lucro {
+    background-color: var(--verde);
+}
+
+.prejuizo {
+    background-color: var(--vermelho);
+}
+
+.dica {
+    font-size: 13px;
+    color: var(--cinza);
+    margin: 0 0 12px;
+}
+
+.titulo-lista {
+    font-size: 16px;
+    color: var(--azul);
+    margin: 0 0 12px;
+}
+
+.qtd-reservas {
+    color: var(--cinza);
+    margin-bottom: 0;
+}
+
+/* ---- Duas colunas: reservas e despesas ---- */
+.colunas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.bloco {
+    background-color: var(--branco);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* ---- Formulários ---- */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 2px dashed #e2ddd1;
+}
+
+.formulario label {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    color: var(--cinza);
+    gap: 4px;
+    flex: 1;
+}
+
+.formulario input,
+.formulario select {
+    width: 100%;
+    min-width: 0;
+    padding: 9px;
+    border: 1px solid #cfc8b8;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.linha {
+    display: flex;
+    gap: 10px;
+}
+
+/* ---- Botões ---- */
+.botao {
+    background-color: var(--azul);
+    color: var(--branco);
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.botao:hover {
+    background-color: #163a5c;
+}
+
+.botao-claro {
+    background-color: var(--amarelo);
+    color: var(--texto);
+}
+
+.botao-claro:hover {
+    background-color: #dc9d22;
+}
+
+.botao-pequeno {
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+.botao-excluir {
+    background-color: var(--vermelho);
+}
+
+.botao-excluir:hover {
+    background-color: #962d22;
+}
+
+/* ---- Cards das reservas ---- */
+.cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card {
+    border: 1px solid #e2ddd1;
+    border-left: 8px solid var(--cinza);
+    border-radius: 8px;
+    padding: 12px 14px;
+}
+
+/* A borda esquerda do card tem a cor da plataforma */
+.card-airbnb {
+    border-left-color: var(--airbnb);
+}
+
+.card-booking {
+    border-left-color: var(--booking);
+}
+
+.card-direto {
+    border-left-color: var(--direto);
+}
+
+.card-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.etiqueta {
+    color: var(--branco);
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 12px;
+}
+
+.etiqueta-airbnb {
+    background-color: var(--airbnb);
+}
+
+.etiqueta-booking {
+    background-color: var(--booking);
+}
+
+.etiqueta-direto {
+    background-color: var(--direto);
+}
+
+.card p {
+    margin: 6px 0;
+    color: var(--cinza);
+}
+
+.card-botoes {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+/* ---- Lista de despesas ---- */
+.lista {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.lista li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee8db;
+}
+
+.lista .descricao-despesa {
+    flex: 1;
+}
+
+.lista .botoes-despesa {
+    display: flex;
+    gap: 6px;
+}
+
+.lista .detalhe {
+    display: block;
+    font-size: 13px;
+    color: var(--cinza);
+    margin-top: 3px;
+}
+
+.lista .valor {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.vazio {
+    color: var(--cinza);
+    font-style: italic;
+}
+
+/* ---- Rodapé ---- */
+.rodape {
+    text-align: center;
+    color: var(--cinza);
+    font-size: 13px;
+    padding: 20px;
+}
+
+/* ---- Telas pequenas (celular) ---- */
+@media (max-width: 800px) {
+    .colunas {
+        grid-template-columns: 1fr;
+    }
+
+    .numeros {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .linha {
+        flex-direction: column;
+    }
+}
