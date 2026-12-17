@@ -273,7 +273,15 @@ function cancelarEdicao() {
 
 // DELETE /reserva
 async function excluirReserva(id) {
-    if (!confirm("Quer mesmo excluir esta reserva?")) {
+    // Conta as despesas ligadas, porque elas também serão excluídas
+    const ligadas = despesas.filter(function (d) { return d.reserva_id === id; }).length;
+
+    let pergunta = "Quer mesmo excluir esta reserva?";
+    if (ligadas > 0) {
+        pergunta = "Quer mesmo excluir esta reserva? " + ligadas +
+                   " despesa(s) ligada(s) a ela também será(ão) excluída(s).";
+    }
+    if (!confirm(pergunta)) {
         return;
     }
     try {
@@ -286,11 +294,17 @@ async function excluirReserva(id) {
     }
 }
 
-// Coloca todas as reservas na caixinha "Ligada à reserva" do formulário de despesas
+// Coloca todas as reservas na caixinha "Ligada à reserva" do formulário de despesas,
+// ordenadas pelo número (id) do maior para o menor: a mais recente aparece primeiro.
 function preencherSelectReservas() {
+    // slice() faz uma cópia, para não mudar a ordem dos cards (que é por data)
+    const ordenadas = reservas.slice().sort(function (a, b) {
+        return b.id - a.id;
+    });
+
     const select = document.getElementById("reservaDaDespesa");
     select.innerHTML = '<option value="">Nenhuma (despesa geral)</option>';
-    for (const r of reservas) {
+    for (const r of ordenadas) {
         select.innerHTML += `<option value="${r.id}">#${r.id} - ${r.hospede} (${formataData(r.check_in)})</option>`;
     }
 }

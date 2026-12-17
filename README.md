@@ -35,7 +35,7 @@ Se aparecer o aviso *"Não consegui falar com a API"*, confira se a API está ro
 | `GET /reservas` | Ao abrir a página e depois de cada mudança | `carregarReservas()` |
 | `POST /reserva` | Botão **Cadastrar reserva** | `salvarReserva()` |
 | `PUT /reserva` | Botão **Editar** no card e depois **Salvar alterações** | `salvarReserva()` |
-| `DELETE /reserva` | Botão **Excluir** no card | `excluirReserva()` |
+| `DELETE /reserva` | Botão **Excluir** no card (as despesas ligadas à reserva são excluídas junto) | `excluirReserva()` |
 | `GET /despesas` | Ao abrir a página e depois de cada mudança | `carregarDespesas()` |
 | `POST /despesa` | Botão **Cadastrar despesa** (uma chamada para cada mês repetido) | `salvarDespesa()` |
 | `PUT /despesa` | Botão **Editar** na despesa e depois **Salvar alterações** | `salvarDespesa()` |
